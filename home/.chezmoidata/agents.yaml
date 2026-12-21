@@ -17,7 +17,9 @@ agents:
       playwright:
         command: playwright-mcp
       executor:
-        url: https://executor.sh/levexis/mcp
+        url: https://mcp.executor.sh/mcp
+      mdn:
+        url: https://mcp.mdn.mozilla.net/
 
     # Only on machines initialised with work=true. `sh -c` sources work.env so
     # tokens never land in the agents' own config files (or their backups).
@@ -41,8 +43,15 @@ agents:
           - -c
           # Uncapped, the JVM sizes its heap from host RAM and each container
           # grows to ~1 GB. 512 MB still fits the analyzer download (384 MB
-          # ran out of heap).
-          - . "$HOME/.config/dotfiles/work.env" && exec "${CONTAINER_RUNTIME:-docker}" run --init --pull=always -i --rm -e SONARQUBE_TOKEN -e SONARQUBE_URL -e SONARQUBE_MCP_IN_CONTAINER=true -e JAVA_OPTS="-Xmx512m -XX:+UseSerialGC" docker.io/sonarsource/sonarqube-mcp
+          # ran out of heap). On WSL the Podman machine is a Windows VM that is
+          # often stopped, so start it when the runtime is unreachable. Its
+          # stdin is /dev/null, or it swallows the client's initialize message.
+          - >-
+            . "$HOME/.config/dotfiles/work.env" &&
+            rt=$CONTAINER_RUNTIME && [ -n "$rt" ] || rt=docker;
+            "$rt" info >/dev/null 2>&1 ||
+            { command -v podman.exe >/dev/null && podman.exe machine start </dev/null >&2; };
+            exec "$rt" run --init --pull=always -i --rm -e SONARQUBE_TOKEN -e SONARQUBE_URL -e SONARQUBE_MCP_IN_CONTAINER=true -e JAVA_OPTS="-Xmx512m -XX:+UseSerialGC" docker.io/sonarsource/sonarqube-mcp
 
   # npm packages behind the MCP commands above, installed with `vp add -g` by
   # run_onchange_after_30-agents.sh. Update them with `vp update -g`.
