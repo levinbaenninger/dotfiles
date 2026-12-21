@@ -36,6 +36,7 @@ brew "git"
 brew "git-delta"
 brew "ggshield"
 brew "lazygit"
+brew "git-lfs"
 
 # Editor (LazyVim)
 brew "neovim"
