@@ -1,21 +1,14 @@
 # pstack model configuration (T3). One line per role. Delete a line to fall back to the skill default.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat's model (`delegate_task` omits `target`). Alias entries in a panel list still count toward its fan-out.
+# defaults: 3
 # budget: medium (high)
 feature, refactoring: claudeAgent/claude-opus-5-6 effort=high
 bug-fix: claudeAgent/claude-fable-5-2 effort=high
 perf-issue: claudeAgent/claude-fable-5-2 effort=high
 hillclimb: claudeAgent/claude-opus-5-6 effort=high
 judgment and prose: codex/gpt-6.2-sol reasoningEffort=high
-hardest tasks: claudeAgent/claude-fable-5-2 effort=high
-how explorer: codex/gpt-6.2-sol reasoningEffort=high
-how explainer: codex/gpt-6.2-sol reasoningEffort=high
-why investigators: codex/gpt-6.2-sol reasoningEffort=high
-why synthesizer: codex/gpt-6.2-sol reasoningEffort=high
-reflect tooling: codex/gpt-6.2-sol reasoningEffort=high
-reflect judgment, divergent, synthesizer: codex/gpt-6.2-sol reasoningEffort=high
 arena runners: claudeAgent/claude-opus-5-6 effort=high, codex/gpt-6.2-sol reasoningEffort=high
 arena cross-judge pool: codex/gpt-6.2-sol reasoningEffort=high, claudeAgent/claude-opus-5-6 effort=high
 swarm workers: claudeAgent/claude-opus-5-6 effort=high
-architect runners: claudeAgent/claude-opus-5-6 effort=high, codex/gpt-6.2-sol reasoningEffort=high
 interrogate reviewers: claudeAgent/claude-opus-5-6 effort=high, codex/gpt-6.2-sol reasoningEffort=high
 session hook: on
